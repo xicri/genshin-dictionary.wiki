@@ -22,13 +22,10 @@ On the first access, the CDN cache may not be enabled. Without this step, the co
 
 cf. planned network structure of genshin-dictionary.com
 
-```
-Origin server (fly.io, located in Japan and US)
-↓ cache                        ↓ cache
-Qiniu                          Cloudflare
-(located around China?)        (Located in many countries except for mainland China)
-↓                              ↓
-End users in China             End users outside China
+```mermaid
+graph TB;
+  origin("Origin server\n(fly.io, located in Japan and US)") -->|cache| qiniu("Qiniu CDN\n(Located around mainland China?)") --> dns("Cloudflare DNS & DNS-based Load Balancer") --> users-china(End users in mainland China);
+  origin -->|cache| cloudflare("Cloudflare CDN\n(Located in many countries except for mainland China)") --> dns --> users-global(End users outside mainland China);
 ```
 
 # 4. Open the Performance panel and press reload icon in the panel
